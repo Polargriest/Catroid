@@ -55,17 +55,10 @@ class ProjectLauncherIconProvider(
     }
 
     fun getImageDataFromProject(projectDir: File): ImageData? {
-        val manualScreenshot = File(projectDir, SCREENSHOT_MANUAL_FILE_NAME)
-        if (manualScreenshot.exists()) {
-            return imageLoader.load(manualScreenshot)
-        }
-
-        val autoScreenshot = File(projectDir, SCREENSHOT_AUTOMATIC_FILE_NAME)
-        if (autoScreenshot.exists()) {
-            return imageLoader.load(autoScreenshot)
-        }
-
-        return null
+        return listOf(SCREENSHOT_MANUAL_FILE_NAME, SCREENSHOT_AUTOMATIC_FILE_NAME)
+            .map { File(projectDir, it) }
+            .firstOrNull { it.exists() }
+            ?.let { imageLoader.load(it) }
     }
 
     fun cropToSquare(imageData: ImageData): ImageData {
