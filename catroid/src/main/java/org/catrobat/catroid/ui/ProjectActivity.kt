@@ -151,6 +151,7 @@ class ProjectActivity : BaseCastActivity() {
         menuInflater.inflate(R.menu.menu_project_activity, menu)
         menu.findItem(R.id.from_local).isVisible = false
         menu.findItem(R.id.edit).isVisible = false
+        menu.findItem(R.id.launcher_icon_preview).isVisible = false
         return super.onCreateOptionsMenu(menu)
     }
 

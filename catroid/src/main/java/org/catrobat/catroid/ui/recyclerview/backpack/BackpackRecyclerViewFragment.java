@@ -327,7 +327,7 @@ public abstract class BackpackRecyclerViewFragment<T> extends Fragment implement
 	@Override
 	public void onSettingsClick(T item, View view) {
 		List<T> itemList = new ArrayList<>(Collections.singletonList(item));
-		int[] hiddenOptionMenuIds = {R.id.show_details, R.id.menu_undo};
+		int[] hiddenOptionMenuIds = {R.id.show_details, R.id.menu_undo, R.id.launcher_icon_preview};
 		PopupMenu popupMenu = UiUtils.createSettingsPopUpMenu(view, requireContext(), R.menu.menu_backpack_activity, hiddenOptionMenuIds);
 		popupMenu.setOnMenuItemClickListener(menuItem -> {
 			switch (menuItem.getItemId()) {
