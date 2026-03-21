@@ -26,6 +26,7 @@ import android.Manifest.permission
 import android.annotation.SuppressLint
 import android.app.Activity.RESULT_OK
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -64,6 +65,10 @@ import org.catrobat.catroid.ui.ProjectListActivity
 import org.catrobat.catroid.ui.UiUtils
 import org.catrobat.catroid.ui.filepicker.FilePickerActivity
 import org.catrobat.catroid.ui.fragment.ProjectOptionsFragment
+import org.catrobat.catroid.ui.projectlist.BitmapImageData
+import org.catrobat.catroid.ui.projectlist.BitmapImageLoader
+import org.catrobat.catroid.ui.projectlist.LauncherIconPreviewDialog
+import org.catrobat.catroid.ui.projectlist.ProjectLauncherIconProvider
 import org.catrobat.catroid.ui.recyclerview.adapter.ProjectAdapter
 import org.catrobat.catroid.ui.recyclerview.adapter.RVAdapter
 import org.catrobat.catroid.ui.recyclerview.adapter.multiselection.MultiSelectionManager
@@ -499,10 +504,25 @@ class ProjectListFragment(
                 R.id.rename -> showRenameDialog(item)
                 R.id.delete -> deleteItems(itemList)
                 R.id.project_options -> showProjectOptionsFragment(item)
+                R.id.launcher_icon_preview -> showLauncherIconPreview(item)
             }
             true
         }
         popupMenu.show()
+    }
+
+    private fun showLauncherIconPreview(item: ProjectData?) {
+        item ?: return
+
+        val fallbackIcon = BitmapImageData(
+            BitmapFactory.decodeResource(resources, R.drawable.racoon)
+        )
+
+        val icon = ProjectLauncherIconProvider(BitmapImageLoader(), fallbackIcon)
+            .getProjectIcon(item.directory)
+
+        LauncherIconPreviewDialog(item.name, (icon as BitmapImageData).unwrap())
+            .show(parentFragmentManager, LauncherIconPreviewDialog.TAG)
     }
 
     private fun showProjectOptionsFragment(item: ProjectData?) {

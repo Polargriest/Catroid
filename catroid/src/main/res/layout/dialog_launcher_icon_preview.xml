@@ -30,6 +30,8 @@
     android:paddingTop="@dimen/dialog_content_area_padding_top"
     android:paddingStart="@dimen/dialog_content_area_padding_input"
     android:paddingEnd="@dimen/dialog_content_area_padding_input"
+    android:orientation="vertical"
+    android:gravity="center"
     tools:ignore="UseCompoundDrawables">
 
     <ImageView
