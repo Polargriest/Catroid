@@ -38,12 +38,12 @@ class LauncherIconPreviewDialog(
     private val projectIcon: Bitmap
 ): DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val view = View.inflate(activity, R.layout.dialog_launcher_icon_preview, null)
+        val view = View.inflate(requireActivity(), R.layout.dialog_launcher_icon_preview, null)
 
         view.findViewById<ImageView>(R.id.launcher_icon_preview).setImageBitmap(projectIcon)
         view.findViewById<TextView>(R.id.project_name).text = projectName
 
-        return AlertDialog.Builder(activity)
+        return AlertDialog.Builder(requireActivity())
             .setTitle(R.string.launcher_icon_preview)
             .setView(view)
             .setPositiveButton(R.string.ok, null)
